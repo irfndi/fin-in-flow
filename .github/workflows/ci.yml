@@ -290,7 +290,9 @@ jobs:
   # ============================================================================
   test-integration:
     name: Integration Tests
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest now resolves to 26.04, which Playwright 1.57.0
+    # refuses ("Playwright does not support chromium on ubuntu26.04-x64").
+    runs-on: ubuntu-24.04
     needs: setup
     steps:
       - name: Checkout code
