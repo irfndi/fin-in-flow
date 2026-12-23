@@ -118,6 +118,10 @@ jobs:
   vulnerability-scan:
     name: Vulnerability Scanning
     runs-on: ubuntu-latest
+    env:
+      # `secrets` is not an allowed context in a step `if`; exposing it here lets
+      # the Snyk/OSV fallback conditions below test `env.SNYK_TOKEN` instead.
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -144,33 +148,33 @@ jobs:
       - name: Authenticate Snyk
         run: |
           echo "🔐 Authenticating with Snyk..."
-          snyk auth ${{ secrets.SNYK_TOKEN }} || echo "Snyk authentication skipped (no token)"
-        if: secrets.SNYK_TOKEN != ''
+          snyk auth "$SNYK_TOKEN" || echo "Snyk authentication skipped (no token)"
+        if: env.SNYK_TOKEN != ''
 
       - name: Run Snyk security scan
         run: |
           echo "🔍 Running Snyk security scan..."
           snyk test --all-projects --severity-threshold=medium || echo "Snyk scan completed with findings"
           echo "✅ Snyk security scan completed"
-        if: secrets.SNYK_TOKEN != ''
+        if: env.SNYK_TOKEN != ''
 
       - name: Generate Snyk report
         run: |
           echo "📊 Generating Snyk report..."
           snyk test --all-projects --json > snyk-report.json || true
           echo "✅ Snyk report generated"
-        if: secrets.SNYK_TOKEN != ''
+        if: env.SNYK_TOKEN != ''
 
       - name: Upload Snyk report
         uses: actions/upload-artifact@v4
-        if: always() && secrets.SNYK_TOKEN != ''
+        if: always() && env.SNYK_TOKEN != ''
         with:
           name: snyk-vulnerability-report
           path: snyk-report.json
           retention-days: 30
 
-      - name: Alternative: OSV Scanner
-        if: secrets.SNYK_TOKEN == ''
+      - name: 'Alternative: OSV Scanner'
+        if: env.SNYK_TOKEN == ''
         run: |
           echo "🔍 Running OSV vulnerability scanner..."
           curl -L https://github.com/google/osv-scanner/releases/latest/download/osv-scanner_linux_amd64 -o osv-scanner
@@ -180,7 +184,7 @@ jobs:
 
       - name: Upload OSV report
         uses: actions/upload-artifact@v4
-        if: always() && secrets.SNYK_TOKEN == ''
+        if: always() && env.SNYK_TOKEN == ''
         with:
           name: osv-vulnerability-report
           path: osv-report.json
