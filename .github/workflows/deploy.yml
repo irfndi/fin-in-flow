@@ -219,7 +219,7 @@ jobs:
       - name: Deploy to Cloudflare Workers (Staging)
         run: |
           echo "🚀 Deploying to staging environment..."
-          pnpm deploy --env staging
+          pnpm run deploy --env staging
           echo "✅ Staging deployment completed"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -300,7 +300,7 @@ jobs:
       - name: Deploy to Cloudflare Workers (Production)
         run: |
           echo "🚀 Deploying to production environment..."
-          pnpm deploy --env production
+          pnpm run deploy --env production
           echo "✅ Production deployment completed"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -370,7 +370,7 @@ jobs:
       - name: Rollback deployment
         run: |
           echo "🔄 Rolling back deployment..."
-          pnpm deploy --env ${{ needs.prepare.outputs.environment }}
+          pnpm run deploy --env ${{ needs.prepare.outputs.environment }}
           echo "✅ Rollback completed"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
