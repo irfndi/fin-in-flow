@@ -56,7 +56,7 @@ jobs:
           echo "✅ Audit report generated"
 
       - name: Upload audit report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: dependency-audit-report
@@ -166,7 +166,7 @@ jobs:
         if: env.SNYK_TOKEN != ''
 
       - name: Upload Snyk report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always() && env.SNYK_TOKEN != ''
         with:
           name: snyk-vulnerability-report
@@ -183,7 +183,7 @@ jobs:
           echo "✅ OSV scan completed"
 
       - name: Upload OSV report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always() && env.SNYK_TOKEN == ''
         with:
           name: osv-vulnerability-report
@@ -233,7 +233,7 @@ jobs:
           echo "✅ License reports generated"
 
       - name: Upload license reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: license-compliance-reports
@@ -277,7 +277,7 @@ jobs:
           fi
 
       - name: Upload secret scan report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: secret-scan-report
@@ -328,7 +328,7 @@ jobs:
           echo "✅ SBOM generated"
 
       - name: Upload SBOM
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: software-bill-of-materials
