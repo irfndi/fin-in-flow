@@ -124,7 +124,7 @@ jobs:
           echo "STORE_PATH=$STORE_PATH" >> $GITHUB_ENV
 
       - name: Setup pnpm cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ env.STORE_PATH }}
           key: ${{ needs.prepare.outputs.cache-key }}
@@ -132,7 +132,7 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Setup node_modules cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             node_modules
@@ -196,7 +196,7 @@ jobs:
           echo "STORE_PATH=$STORE_PATH" >> $GITHUB_ENV
 
       - name: Setup pnpm cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ env.STORE_PATH }}
           key: ${{ needs.prepare.outputs.cache-key }}
@@ -204,7 +204,7 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Setup node_modules cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             node_modules
@@ -270,7 +270,7 @@ jobs:
           echo "STORE_PATH=$STORE_PATH" >> $GITHUB_ENV
 
       - name: Setup pnpm cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ env.STORE_PATH }}
           key: ${{ needs.prepare.outputs.cache-key }}
@@ -278,7 +278,7 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Setup node_modules cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             node_modules
